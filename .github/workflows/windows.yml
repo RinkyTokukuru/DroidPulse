@@ -1,0 +1,50 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Qt and MinGW
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.10.1'
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          tools: 'tools_mingw1310,qt.tools.win64_mingw1310 tools_ninja'
+      - name: Build and test without an Android SDK
+        shell: pwsh
+        run: |
+          $env:QTDIR = $env:QT_ROOT_DIR
+          $env:MINGW_ROOT = Join-Path $env:IQTA_TOOLS 'mingw1310_64'
+          $env:PATH = "$env:IQTA_TOOLS\Ninja;$env:PATH"
+          $env:ANDROID_HOME = $null
+          $env:ANDROID_SDK_ROOT = $null
+          cmake --preset win64-env
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build --preset win64-env
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ctest --preset win64-env
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\scripts\package.ps1
+          $env:APKLAB_TEST_RELEASE_ZIP = (Resolve-Path .\dist\DroidPulse-Windows-x64.zip).Path
+          $env:APKLAB_TEST_RELEASE_VERSION = (Get-Content .\dist\DroidPulse\DroidPulse.version -Raw).Trim()
+          ctest --preset win64-env -R '^updatearchive$' --output-on-failure
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

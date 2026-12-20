@@ -1,0 +1,29 @@
+#define AS_STRING_INNER(x) #x
+#define AS_STRING(x) AS_STRING_INNER(x)
+#define RELEASE_VERSION AS_STRING(APP_MAJOR.APP_MINOR.APP_PATCH)
+
+1 ICON "app.ico"
+
+1 VERSIONINFO
+ FILEVERSION APP_MAJOR,APP_MINOR,APP_PATCH,0
+ PRODUCTVERSION APP_MAJOR,APP_MINOR,APP_PATCH,0
+ FILEOS 0x40004
+ FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "DroidPulse - Android diagnostics"
+            VALUE "FileVersion", RELEASE_VERSION
+            VALUE "InternalName", "DroidPulse"
+            VALUE "OriginalFilename", "DroidPulse.exe"
+            VALUE "ProductName", "DroidPulse"
+            VALUE "ProductVersion", RELEASE_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

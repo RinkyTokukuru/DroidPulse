@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "configurePresets": [{
+    "name": "win64",
+    "generator": "Ninja",
+    "binaryDir": "${sourceDir}/build/win64",
+    "environment": {
+      "PATH": "C:/Qt/Tools/mingw1310_64/bin;C:/Qt/6.10.1/mingw_64/bin;C:/Qt/Tools/Ninja;$penv{PATH}"
+    },
+    "cacheVariables": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_PREFIX_PATH": "C:/Qt/6.10.1/mingw_64",
+      "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/g++.exe",
+      "BUILD_TESTING": "ON"
+    }
+  }, {
+    "name": "win64-env",
+    "inherits": "win64",
+    "displayName": "Windows x64 (QTDIR, MINGW_ROOT, Ninja on PATH)",
+    "condition": {
+      "type": "allOf",
+      "conditions": [
+        {"type": "notEquals", "lhs": "$penv{QTDIR}", "rhs": ""},
+        {"type": "notEquals", "lhs": "$penv{MINGW_ROOT}", "rhs": ""}
+      ]
+    },
+    "environment": {
+      "PATH": "$penv{MINGW_ROOT}/bin;$penv{QTDIR}/bin;$penv{PATH}"
+    },
+    "cacheVariables": {
+      "CMAKE_PREFIX_PATH": {"type": "PATH", "value": "$penv{QTDIR}"},
+      "CMAKE_CXX_COMPILER": {"type": "FILEPATH", "value": "$penv{MINGW_ROOT}/bin/g++.exe"}
+    }
+  }],
+  "buildPresets": [
+    {"name": "win64", "configurePreset": "win64", "jobs": 4},
+    {"name": "win64-env", "configurePreset": "win64-env", "jobs": 4}
+  ],
+  "testPresets": [
+    {"name": "win64", "configurePreset": "win64", "output": {"outputOnFailure": true}},
+    {"name": "win64-env", "configurePreset": "win64-env", "output": {"outputOnFailure": true}}
+  ]
+}
