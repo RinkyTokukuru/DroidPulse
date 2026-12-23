@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SystemImagesDialog</class>
+ <widget class="QDialog" name="SystemImagesDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>918</width><height>650</height></rect></property>
+  <property name="minimumSize"><size><width>736</width><height>570</height></size></property>
+  <property name="windowTitle"><string>Образы Android  ·  DroidPulse</string></property>
+  <layout class="QVBoxLayout" name="layout" stretch="0,0,1,0,0,0,0">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>22</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="headingRow" stretch="1,0">
+     <item><widget class="QLabel" name="title"><property name="text"><string>Образы Android</string></property></widget></item>
+     <item><widget class="QLabel" name="freeSpace"/></item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="imageFilter">
+     <property name="accessibleName"><string>Поиск образов Android</string></property>
+     <property name="placeholderText"><string>Поиск образов Android</string></property>
+     <property name="clearButtonEnabled"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="imageTable">
+     <property name="accessibleName"><string>Доступные образы Android</string></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="tabKeyNavigation"><bool>false</bool></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <property name="showGrid"><bool>false</bool></property>
+     <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+     <column><property name="text"><string>Образ</string></property></column>
+     <column><property name="text"><string notr="true">Android</string></property></column>
+     <column><property name="text"><string notr="true">API</string></property></column>
+     <column><property name="text"><string>Архитектура</string></property></column>
+     <column><property name="text"><string>Ревизия</string></property></column>
+     <column><property name="text"><string>Состояние</string></property></column>
+     <column><property name="text"><string>Размер</string></property></column>
+    </widget>
+   </item>
+   <item><widget class="QLabel" name="imageDetails"><property name="textFormat"><enum>Qt::PlainText</enum></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="imageHint"><property name="textFormat"><enum>Qt::PlainText</enum></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="sdkPath"><property name="textFormat"><enum>Qt::PlainText</enum></property><property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property></widget></item>
+   <item>
+    <layout class="QHBoxLayout" name="buttons">
+     <item><widget class="QPushButton" name="removeImage"><property name="text"><string>Удалить образ</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+     <item><widget class="QPushButton" name="refreshImages"><property name="text"><string>Обновить список</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+     <item><spacer name="space"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint"><size><width>0</width><height>0</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="closeButton"><property name="text"><string>Закрыть</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+     <item><widget class="QPushButton" name="primary"><property name="text"><string>Установить</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

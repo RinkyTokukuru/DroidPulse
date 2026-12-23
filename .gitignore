@@ -22,7 +22,8 @@
 /.vscode/
 /.idea/
 /.projecthub/
-/codex/
+/dev-notes/
+/scripts/local/
 /AGENTS.md
 *.user
 *.user.*

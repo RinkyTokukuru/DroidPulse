@@ -1,0 +1,23 @@
+html, html.light-mode {
+    --primary-color: #aa371d;
+    --primary-dark-color: #763056;
+    --primary-light-color: #cd6740;
+    --page-foreground-color: #382741;
+}
+
+html.dark-mode {
+    --primary-color: #ffae83;
+    --primary-dark-color: #ffd3b7;
+    --primary-light-color: #c97e65;
+    --page-foreground-color: #f0e7f2;
+}
+
+#projectlogo img {
+    width: 40px;
+    height: 40px;
+}
+
+doxygen-awesome-dark-mode-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}

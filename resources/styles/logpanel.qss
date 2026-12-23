@@ -1,0 +1,33 @@
+QWidget#logLevels {
+    background: palette(base);
+    border: 1px solid palette(mid);
+    color: palette(text);
+}
+
+QLabel#logCounter {
+    color: palette(text);
+    background: palette(alternate-base);
+    padding: 2px 6px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+QPushButton#logFollow, QPushButton#logPause, QPushButton#logCopy {
+    padding: 5px 6px;
+}
+
+QPlainTextEdit#logDetails {
+    background: palette(base);
+    color: palette(text);
+    padding: 4px 6px;
+}
+
+QToolButton#logClose {
+    border: none;
+    background: transparent;
+    padding: 3px;
+}
+
+QToolButton#logClose:hover {
+    background: palette(highlight);
+}

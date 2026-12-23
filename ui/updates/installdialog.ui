@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>InstallDialog</class>
+ <widget class="QDialog" name="InstallDialog">
+  <property name="minimumSize"><size><width>420</width><height>0</height></size></property>
+  <property name="windowTitle"><string>Обновление DroidPulse</string></property>
+  <layout class="QVBoxLayout" name="installLayout">
+   <item>
+    <widget class="QLabel" name="text">
+     <property name="text"><string>Загрузка обновления с GitHub…</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QProgressBar" name="bar"/>
+   </item>
+   <item alignment="Qt::AlignRight">
+    <widget class="QPushButton" name="cancel">
+     <property name="text"><string>Отменить</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

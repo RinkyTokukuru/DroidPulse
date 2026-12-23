@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ApkDetails</class>
+ <widget class="QDialog" name="ApkDetails">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>710</width><height>480</height></rect></property>
+  <property name="windowTitle"><string>Сведения об APK</string></property>
+  <layout class="QVBoxLayout" name="detailsLayout">
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <widget class="QPlainTextEdit" name="summary">
+      <property name="readOnly"><bool>true</bool></property>
+      <attribute name="title"><string>Сводка</string></attribute>
+     </widget>
+     <widget class="QPlainTextEdit" name="permissions">
+      <property name="readOnly"><bool>true</bool></property>
+      <attribute name="title"><string>Разрешения</string></attribute>
+     </widget>
+     <widget class="QPlainTextEdit" name="components">
+      <property name="readOnly"><bool>true</bool></property>
+      <attribute name="title"><string>Компоненты</string></attribute>
+     </widget>
+     <widget class="QPlainTextEdit" name="nativeLibs">
+      <property name="readOnly"><bool>true</bool></property>
+      <attribute name="title"><string>Библиотеки</string></attribute>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

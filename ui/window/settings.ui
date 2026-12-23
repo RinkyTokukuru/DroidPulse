@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Settings</class>
+ <widget class="QWidget" name="Settings">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1150</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="scrollLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QScrollArea" name="settingsScroll">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="settingsContent">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1148</width>
+        <height>718</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="settingsLayout">
+       <property name="spacing">
+        <number>18</number>
+       </property>
+       <property name="leftMargin">
+        <number>36</number>
+       </property>
+       <property name="topMargin">
+        <number>25</number>
+       </property>
+       <property name="rightMargin">
+        <number>36</number>
+       </property>
+       <property name="bottomMargin">
+        <number>25</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="settingsHeader" stretch="1,0,0,0,0">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="title">
+           <property name="text">
+            <string>Интерфейс</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="themeLabel">
+           <property name="text">
+            <string>Тема</string>
+           </property>
+           <property name="buddy">
+            <cstring>themePicker</cstring>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="themePicker">
+           <property name="minimumSize">
+            <size>
+             <width>144</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="accessibleName">
+            <string>Тема интерфейса</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>Светлая</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Тёмная</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="languageLabel">
+           <property name="text">
+            <string>Язык</string>
+           </property>
+           <property name="buddy">
+            <cstring>languagePicker</cstring>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="languagePicker">
+           <property name="minimumSize">
+            <size>
+             <width>164</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="accessibleName">
+            <string>Язык интерфейса</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QFrame" name="languageRule"/>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="pathsHeader" stretch="1,0">
+         <item><widget class="QLabel" name="pathsTitle"><property name="text"><string>Папки Android</string></property></widget></item>
+         <item><widget class="QPushButton" name="applyBtn"><property name="text"><string>Применить пути</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="pathsLayout" columnstretch="0,1,0">
+         <property name="horizontalSpacing"><number>14</number></property>
+         <property name="verticalSpacing"><number>10</number></property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="sdkLabel">
+           <property name="text">
+            <string>Android SDK</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
+           <property name="buddy">
+            <cstring>sdkPath</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="sdkPath"/>
+         </item>
+         <item row="0" column="2">
+          <widget class="QPushButton" name="chooseSdk">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="accessibleName">
+            <string>Выбрать папку Android SDK</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="avdLabel">
+           <property name="text">
+            <string>Папка AVD</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
+           <property name="buddy">
+            <cstring>avdPath</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="avdPath"/>
+         </item>
+         <item row="1" column="2">
+          <widget class="QPushButton" name="chooseAvd">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="accessibleName">
+            <string>Выбрать папку AVD</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item><widget class="QFrame" name="pathsRule"/></item>
+       <item><widget class="QLabel" name="componentsTitle"><property name="text"><string>Компоненты Android</string></property></widget></item>
+       <item>
+        <layout class="QGridLayout" name="statusGrid" columnstretch="1,1,1,2">
+         <property name="horizontalSpacing"><number>15</number></property>
+         <property name="verticalSpacing"><number>6</number></property>
+         <item row="0" column="0"><widget class="QLabel" name="adbTitle"><property name="text"><string notr="true">ADB</string></property></widget></item>
+         <item row="0" column="1"><widget class="QLabel" name="aaptTitle"><property name="text"><string notr="true">AAPT2</string></property></widget></item>
+         <item row="0" column="2"><widget class="QLabel" name="emulatorTitle"><property name="text"><string notr="true">Android Emulator</string></property></widget></item>
+         <item row="0" column="3"><widget class="QLabel" name="imageTitle"><property name="accessibleName"><string>Образ профиля</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+         <item row="1" column="0"><widget class="QLabel" name="adbState"/></item>
+         <item row="1" column="1"><widget class="QLabel" name="aaptState"/></item>
+         <item row="1" column="2"><widget class="QLabel" name="emulatorState"/></item>
+         <item row="1" column="3"><widget class="QLabel" name="imageState"/></item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="toolsRow">
+         <property name="spacing"><number>12</number></property>
+         <item><widget class="QPushButton" name="setupBtn"><property name="text"><string>Установить компоненты</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+         <item><widget class="QPushButton" name="imagesBtn"><property name="text"><string>Образы Android</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+         <item><widget class="QPushButton" name="probeBtn"><property name="text"><string>Проверить WHPX</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+         <item><spacer name="afterTools"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer></item>
+        </layout>
+       </item>
+       <item><widget class="QFrame" name="toolsRule"/></item>
+       <item>
+        <layout class="QGridLayout" name="dataRow" columnstretch="1,0">
+         <property name="verticalSpacing"><number>6</number></property>
+         <item row="0" column="0"><widget class="QLabel" name="dataTitle"><property name="text"><string>Данные и журналы</string></property></widget></item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="dataPath">
+           <property name="textFormat"><enum>Qt::PlainText</enum></property>
+           <property name="wordWrap"><bool>true</bool></property>
+           <property name="textInteractionFlags"><set>Qt::TextSelectableByMouse|Qt::TextSelectableByKeyboard</set></property>
+          </widget>
+         </item>
+         <item row="0" column="1" rowspan="2">
+          <widget class="QPushButton" name="dataBtn">
+           <property name="text"><string>Открыть папку</string></property>
+           <property name="autoDefault"><bool>false</bool></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="afterSettings">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

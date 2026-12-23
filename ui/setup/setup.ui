@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SetupDialog</class>
+ <widget class="QDialog" name="SetupDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>670</width><height>620</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Установка Android  ·  DroidPulse</string>
+  </property>
+  <layout class="QVBoxLayout" name="setupLayout" stretch="0,0,0,0,1,0,0,0,0">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>26</number></property>
+   <property name="topMargin"><number>22</number></property>
+   <property name="rightMargin"><number>26</number></property>
+   <property name="bottomMargin"><number>22</number></property>
+   <item>
+    <widget class="QLabel" name="title">
+     <property name="text"><string>Подготовка Android</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="platform"/>
+   </item>
+   <item>
+    <widget class="QLabel" name="subtitle">
+     <property name="textFormat"><enum>Qt::PlainText</enum></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="caption">
+     <property name="textFormat"><enum>Qt::PlainText</enum></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPlainTextEdit" name="terms">
+     <property name="minimumSize"><size><width>0</width><height>98</height></size></property>
+     <property name="accessibleName"><string>Условия использования Android SDK</string></property>
+     <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+     <property name="lineWrapMode"><enum>QPlainTextEdit::WidgetWidth</enum></property>
+     <property name="readOnly"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="licenseConsent">
+     <property name="text"><string>Я принимаю условия лицензии Android SDK</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QProgressBar" name="progress">
+     <property name="visible"><bool>false</bool></property>
+     <property name="maximum"><number>1000</number></property>
+     <property name="value"><number>0</number></property>
+     <property name="textVisible"><bool>false</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="hint">
+     <property name="styleRole" stdset="0"><string notr="true">caption</string></property>
+     <property name="textFormat"><enum>Qt::PlainText</enum></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonRow">
+     <item>
+      <widget class="QPushButton" name="cancel">
+       <property name="text"><string>Позже</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="buttonSpacer">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="primary">
+       <property name="enabled"><bool>false</bool></property>
+       <property name="text"><string>Скачать и установить</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

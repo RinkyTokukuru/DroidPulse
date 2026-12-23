@@ -1,0 +1,50 @@
+find_package(Qt6 REQUIRED COMPONENTS Test)
+file(TO_CMAKE_PATH "$ENV{SystemRoot}/Fonts" system_fonts)
+
+function(add_droidpulse_test module name library)
+    add_executable(${name}_test
+        ${module}/src/${name}_test.cpp
+        ${module}/inc/${name}_test.hpp)
+    target_include_directories(${name}_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(${name}_test PRIVATE ${library} Qt6::Test)
+    add_test(NAME ${name} COMMAND ${name}_test WORKING_DIRECTORY "${PROJECT_BINARY_DIR}")
+    set_tests_properties(${name} PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_FONTDIR=${system_fonts};QT_FORCE_STDERR_LOGGING=1"
+        TIMEOUT 150)
+endfunction()
+
+add_droidpulse_test(core core lab)
+add_droidpulse_test(core process_runner lab)
+add_droidpulse_test(images image_catalog lab)
+add_droidpulse_test(android android lab)
+add_droidpulse_test(android android_parsers lab)
+add_droidpulse_test(android adb lab)
+add_droidpulse_test(android emulator lab)
+add_droidpulse_test(android environment lab)
+add_droidpulse_test(android platform lab)
+add_droidpulse_test(android apk_analyzer lab)
+add_droidpulse_test(android routing lab)
+add_droidpulse_test(profiles profiles lab)
+add_droidpulse_test(diagnostics diagnostics lab)
+add_droidpulse_test(diagnostics analyzer lab)
+add_droidpulse_test(history history lab)
+add_droidpulse_test(history report_exporter lab)
+add_droidpulse_test(session session lab)
+add_droidpulse_test(setup installer lab)
+add_droidpulse_test(setup images desktop)
+add_droidpulse_test(updates releases desktop)
+add_droidpulse_test(updates updatearchive lab)
+add_droidpulse_test(updates updatefiles lab)
+add_droidpulse_test(window desktop desktop)
+add_droidpulse_test(window pages desktop)
+add_droidpulse_test(window environment_page desktop)
+add_droidpulse_test(window profiles_page desktop)
+add_droidpulse_test(window theme desktop)
+add_droidpulse_test(window localization desktop)
+
+foreach(test IN ITEMS android adb emulator session)
+    target_sources(${test}_test PRIVATE android/inc/fake_sdk.hpp android/src/fake_sdk.cpp)
+endforeach()
+
+# Downloads are opt-in via direct installer_test.exe invocations only.
+set_property(TEST installer APPEND PROPERTY ENVIRONMENT "APKLAB_TEST_GOOGLE=0" "APKLAB_TEST_AOSP=0")

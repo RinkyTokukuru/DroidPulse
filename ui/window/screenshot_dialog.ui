@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ScreenshotDialog</class>
+ <widget class="QDialog" name="fullScreenshot">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>790</height></rect></property>
+  <property name="windowTitle"><string>Снимок экрана</string></property>
+  <layout class="QVBoxLayout" name="screenshotLayout">
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="widgetResizable"><bool>false</bool></property>
+     <widget class="QLabel" name="image">
+      <property name="geometry"><rect><x>0</x><y>0</y><width>720</width><height>1280</height></rect></property>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

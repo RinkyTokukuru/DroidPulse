@@ -1,0 +1,84 @@
+/* Дополнения к theme.qss. Размеры и отступы остаются одинаковыми в обеих темах. */
+QMainWindow, QDialog, QWidget#shell, QWidget#page { background:palette(window); }
+QFrame#top { background:palette(base); border-bottom-color:#403648; }
+QFrame[styleRole="rule"], QSplitter::handle, QMainWindow::separator { background:#43394b; }
+QFrame#actions { background:#2b2532; }
+QFrame#slab, QFrame#profileRail { background:#34243e; }
+QFrame#slab QComboBox, QFrame#profileRail QComboBox, QFrame#slab QPushButton, QFrame#profileRail QPushButton {
+    background:#483451; border-color:#795f84;
+}
+QFrame#slab QPushButton:hover, QFrame#profileRail QPushButton:hover { background:#5a4164; }
+QFrame#slab QPushButton:disabled, QFrame#profileRail QPushButton:disabled {
+    background:#402e49; color:#bbaac2; border-color:#604a69;
+}
+
+QLabel#title, QLabel#hero, QLabel#subtitle, QLabel[styleRole="subtitle"], QLabel#brand, QLabel#envTitle { color:#fbf4fc; }
+QLabel#brandAccent, QLabel#eyebrow, QLabel#accent, QLabel#caption[tone="recording"], QLabel[styleRole="caption"][tone="recording"] { color:#ff9976; }
+QLabel#caption, QLabel[styleRole="caption"], QLabel#caption[tone="idle"], QLabel[styleRole="caption"][tone="idle"] { color:#bfb1c5; }
+QLabel#caption[tone="notice"], QLabel[styleRole="caption"][tone="notice"], QLabel#envStatus, QLabel#changeNote { color:#cbbfd2; }
+QLabel#caption[tone="compatible"], QLabel[styleRole="caption"][tone="compatible"], QLabel#clock { color:#dcb9eb; }
+QLabel#caption[tone="diagnostic"], QLabel[styleRole="caption"][tone="diagnostic"], QLabel#caption[tone="incompatible"], QLabel[styleRole="caption"][tone="incompatible"] { color:#ffb08d; }
+QLabel#caption[tone="error"], QLabel[styleRole="caption"][tone="error"], QLabel#caption[setupError="true"], QLabel[styleRole="caption"][setupError="true"], QLabel#changeNote[error="true"] { color:#ff9a94; }
+
+QPushButton, QToolButton, QComboBox, QSpinBox {
+    background:palette(button); border-color:#55485e; color:palette(button-text);
+}
+QPushButton:hover, QToolButton:hover, QComboBox:hover {background:#40354a; border-color:#876992;}
+QPushButton:pressed, QToolButton:pressed, QPushButton:checked, QToolButton:checked {
+    background:#603a3c; color:#ffc0a5; border-color:#995b54;
+}
+QPushButton#primary, QPushButton[styleRole="primary"], QPushButton#applyEnvironment { background:#ff9976; color:#351b1c; border-color:#ff9976; }
+QPushButton#primary:hover, QPushButton[styleRole="primary"]:hover, QPushButton#applyEnvironment:hover { background:#ffb194; border-color:#ffb194; }
+QPushButton#primary:pressed, QPushButton[styleRole="primary"]:pressed, QPushButton#applyEnvironment:pressed { background:#ef845e; border-color:#ef845e; }
+QPushButton:disabled, QPushButton#primary:disabled, QPushButton[styleRole="primary"]:disabled, QToolButton:disabled, QPushButton#applyEnvironment:disabled,
+QComboBox:disabled, QLineEdit:disabled, QSpinBox:disabled {background:#292430; color:#a99eaf; border-color:#403748;}
+QPushButton[styleRole="nav"] { color:#c5b7cc; background:transparent; }
+QPushButton[styleRole="nav"]:hover, QPushButton[styleRole="nav"]:focus:!checked,
+QPushButton#recent:hover { background:#352b3d; }
+QPushButton[styleRole="nav"]:!checked { border-bottom-color:transparent; }
+QPushButton[styleRole="nav"]:checked, QTabBar::tab:selected { border-bottom-color:#ff9976; color:#ffab8b; }
+QPushButton#textButton, QPushButton#updateButton { color:#ffab8b; }
+QPushButton#textButton:hover, QPushButton#updateButton:hover { color:#ffd2be; }
+QLabel[tone="ready"] {color:#8edfc1;}
+QLabel[tone="missing"] {color:#e3be95;}
+QPushButton#recent { border-bottom-color:#413748; }
+
+QLineEdit, QPlainTextEdit, QTextEdit, QTableView, QListWidget {
+    background:palette(base); border-color:#4c4054; gridline-color:#3b3243;
+    selection-background-color:palette(highlight); selection-color:palette(highlighted-text);
+}
+QPushButton:focus, QToolButton:focus, QLineEdit:focus, QPlainTextEdit:focus,
+QTextEdit:focus, QComboBox:focus, QSpinBox:focus { border-color:#ff9976; }
+QComboBox::down-arrow, QSpinBox::down-arrow {image:url(:/icons/chevron-down-dark.svg);}
+QSpinBox::up-arrow {image:url(:/icons/chevron-up-dark.svg);}
+QMenu, QComboBox QAbstractItemView {background:#2b2532; color:#f5eef7; border-color:#564862;}
+QMenu::item:selected, QTableView::item:selected {background:palette(highlight); color:palette(highlighted-text);}
+QHeaderView::section {background:#342c3c; color:#e2d4e7;}
+QTableWidget#environmentSwitches, QTableWidget#environmentPackages {
+    background:palette(base); alternate-background-color:palette(alternate-base);
+}
+QTabBar::tab {color:#bfb1c5;}
+QSplitter::handle:hover, QMainWindow::separator:hover {background:#e2866b;}
+QStatusBar {background:#241f2b; border-top-color:#403748; color:#c7b9cd;}
+QScrollBar { background:#211c27; }
+QScrollBar::handle { background:#675971; }
+QScrollBar::handle:hover { background:#8a7696; }
+QProgressBar {background:#483d51;}
+QProgressBar::chunk {background:#ff9976;}
+
+QFrame#profilesSidebar {background:#241f2b; border-right-color:#403648;}
+QLabel#profilesHeading, QLabel#profileHeading, QLabel#hardwareHeading, QLabel#servicesHeading,
+QLabel#diagnosticHeading {color:#fbf4fc;}
+QLabel#profileHint, QLabel#sharedDeviceNote, QLabel#profileStatus,
+QLabel#profilesLegend, QLabel#profilePackagesNote {color:#cbbfd2;}
+QLabel#profileStatus[tone="error"] {color:#ff9a94;}
+QTreeWidget#profileList::item:hover {background:#342c3c;}
+QTreeWidget#profileList::item:selected {background:#603a3c; color:#ffdfd2;}
+QTreeWidget#profileList:focus::item:selected {border-color:#ff9976;}
+QWidget#profileDeviceContent QComboBox:disabled, QWidget#profileDeviceContent QSpinBox:disabled,
+QWidget#profileDeviceContent QLineEdit:disabled {background:#292430; color:#c7b9cd;}
+QWidget#profileDeviceContent QLabel:disabled, QWidget#profileConditionsContent QLabel:disabled,
+QWidget#profileConditionsContent QCheckBox:disabled, QWidget#logLevels QCheckBox:disabled,
+QCheckBox#kitColdBoot:disabled {color:#c7b9cd;}
+QWidget#profileConditionsContent QCheckBox::indicator:unchecked, QWidget#logLevels QCheckBox::indicator:unchecked,
+QCheckBox#kitColdBoot::indicator:unchecked {border:1px solid #96869e; border-radius:3px; background:#302937;}

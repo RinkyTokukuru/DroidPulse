@@ -1,0 +1,885 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProfilesPage</class>
+ <widget class="QWidget" name="ProfilesPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1160</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <layout class="QHBoxLayout" name="profilesLayout" stretch="0,1">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="profilesSidebar">
+     <property name="minimumSize">
+      <size>
+       <width>268</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>312</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <layout class="QVBoxLayout" name="sideLayout" stretch="0,1,0,0">
+      <property name="leftMargin">
+       <number>18</number>
+      </property>
+      <property name="topMargin">
+       <number>21</number>
+      </property>
+      <property name="rightMargin">
+       <number>18</number>
+      </property>
+      <property name="bottomMargin">
+       <number>18</number>
+      </property>
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="profilesHeading">
+        <property name="text">
+         <string>Профили</string>
+        </property>
+        <property name="textFormat">
+         <enum>Qt::PlainText</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTreeWidget" name="profileList">
+        <property name="accessibleName">
+         <string>Встроенные и пользовательские профили</string>
+        </property>
+        <property name="rootIsDecorated">
+         <bool>false</bool>
+        </property>
+        <property name="itemsExpandable">
+         <bool>false</bool>
+        </property>
+        <property name="headerHidden">
+         <bool>true</bool>
+        </property>
+        <property name="expandsOnDoubleClick">
+         <bool>false</bool>
+        </property>
+        <property name="allColumnsShowFocus">
+         <bool>true</bool>
+        </property>
+        <property name="horizontalScrollBarPolicy">
+         <enum>Qt::ScrollBarAlwaysOff</enum>
+        </property>
+        <property name="indentation">
+         <number>8</number>
+        </property>
+        <column>
+         <property name="text">
+          <string>Название профиля</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="profilesLegend">
+        <property name="text">
+         <string>★ По умолчанию     •     Изменён</string>
+        </property>
+        <property name="textFormat">
+         <enum>Qt::PlainText</enum>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="actionsLayout" columnstretch="1,1">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <item row="0" column="0" colspan="1">
+         <widget class="QPushButton" name="addProfile">
+          <property name="text">
+           <string>Добавить</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1" colspan="1">
+         <widget class="QPushButton" name="cloneProfile">
+          <property name="text">
+           <string>Клонировать</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0" colspan="1">
+         <widget class="QPushButton" name="removeProfile">
+          <property name="text">
+           <string>Удалить</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1" colspan="1">
+         <widget class="QPushButton" name="defaultProfile">
+          <property name="text">
+           <string>По умолчанию</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="profileEditor" stretch="0,0,1,0,0">
+     <property name="leftMargin">
+      <number>26</number>
+     </property>
+     <property name="topMargin">
+      <number>21</number>
+     </property>
+     <property name="rightMargin">
+      <number>26</number>
+     </property>
+     <property name="bottomMargin">
+      <number>18</number>
+     </property>
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="profileHeading">
+       <property name="text">
+        <string>Параметры профиля</string>
+       </property>
+       <property name="textFormat">
+        <enum>Qt::PlainText</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="profileHint">
+       <property name="textFormat">
+        <enum>Qt::PlainText</enum>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QTabWidget" name="profileTabs">
+       <widget class="QWidget" name="profileDevice">
+        <attribute name="title">
+         <string>Устройство</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="profileDeviceLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>12</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QScrollArea" name="profileDeviceScroll">
+           <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+           </property>
+           <property name="widgetResizable">
+            <bool>true</bool>
+           </property>
+           <widget class="QWidget" name="profileDeviceContent">
+            <layout class="QVBoxLayout" name="profileDeviceForm">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>12</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>12</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="generalLayout" columnstretch="0,1">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item row="0" column="0" colspan="1">
+                <widget class="QLabel" name="profileNameLabel">
+                 <property name="text">
+                  <string>Название</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                 <property name="buddy">
+                  <cstring>kitName</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1" colspan="1">
+                <widget class="QLineEdit" name="kitName">
+                 <property name="maxLength">
+                  <number>64</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0" colspan="1">
+                <widget class="QLabel" name="profileImageLabel">
+                 <property name="text">
+                  <string>Образ Android</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                 <property name="buddy">
+                  <cstring>kitImage</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1" colspan="1">
+                <widget class="QComboBox" name="kitImage">
+                 <property name="accessibleName">
+                  <string>Образ Android</string>
+                 </property>
+                 <property name="sizeAdjustPolicy">
+                  <enum>QComboBox::AdjustToContents</enum>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1" colspan="1">
+                <widget class="QLabel" name="kitImageStatus">
+                 <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                 <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item row="3" column="0" colspan="1">
+                <widget class="QLabel" name="profileAvdLabel">
+                 <property name="text">
+                  <string>Имя AVD</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                 <property name="buddy">
+                  <cstring>kitAvd</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1" colspan="1">
+                <layout class="QHBoxLayout" name="avdLayout" stretch="1,0">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QComboBox" name="kitAvd">
+                   <property name="editable">
+                    <bool>true</bool>
+                   </property>
+                   <property name="insertPolicy">
+                    <enum>QComboBox::NoInsert</enum>
+                   </property>
+                   <property name="sizeAdjustPolicy">
+                    <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="newAvd">
+                   <property name="text">
+                    <string>Новое имя</string>
+                   </property>
+                   <property name="autoDefault">
+                    <bool>false</bool>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item row="4" column="1">
+                <widget class="QCheckBox" name="kitColdBoot">
+                 <property name="text"><string>Холодный старт</string></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="sharedDeviceNote">
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="hardwareHeading">
+               <property name="text">
+                <string>Оборудование</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="hardwareLayout" columnstretch="1,1">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item row="0" column="0" colspan="1">
+                <widget class="QLabel" name="kitCoresLabel">
+                 <property name="text">
+                  <string>Ядра CPU</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                 <property name="buddy">
+                  <cstring>kitCores</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0" colspan="1">
+                <widget class="QComboBox" name="kitCores">
+                 <property name="editable">
+                  <bool>true</bool>
+                 </property>
+                 <property name="insertPolicy">
+                  <enum>QComboBox::NoInsert</enum>
+                 </property>
+                 <property name="sizeAdjustPolicy">
+                  <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1" colspan="1">
+                <widget class="QLabel" name="kitRamLabel">
+                 <property name="text">
+                  <string>Память, МиБ</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                 <property name="buddy">
+                  <cstring>kitRam</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1" colspan="1">
+                <widget class="QComboBox" name="kitRam">
+                 <property name="editable">
+                  <bool>true</bool>
+                 </property>
+                 <property name="insertPolicy">
+                  <enum>QComboBox::NoInsert</enum>
+                 </property>
+                 <property name="sizeAdjustPolicy">
+                  <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="kitResolutionLabel">
+                 <property name="text"><string>Разрешение экрана</string></property>
+                 <property name="buddy"><cstring>kitResolution</cstring></property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <layout class="QHBoxLayout" name="resolutionLayout" stretch="1,0">
+                 <property name="spacing"><number>6</number></property>
+                 <item>
+                  <widget class="QComboBox" name="kitResolution">
+                   <property name="accessibleName"><string>Разрешение экрана</string></property>
+                   <property name="sizeAdjustPolicy"><enum>QComboBox::AdjustToContents</enum></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="kitSwapResolution">
+                   <property name="font"><font><pointsize>13</pointsize></font></property>
+                   <property name="text"><string notr="true">⇄</string></property>
+                   <property name="accessibleName"><string>Поменять ширину и высоту местами</string></property>
+                   <property name="autoDefault"><bool>false</bool></property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item row="4" column="0">
+                <layout class="QHBoxLayout" name="screenSizeLayout" stretch="1,0,1">
+                 <property name="spacing"><number>6</number></property>
+                 <item>
+                  <widget class="QSpinBox" name="kitWidth">
+                   <property name="accessibleName"><string>Ширина, px</string></property>
+                   <property name="singleStep"><number>2</number></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="screenSeparator">
+                   <property name="text"><string notr="true">×</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QSpinBox" name="kitHeight">
+                   <property name="accessibleName"><string>Высота, px</string></property>
+                   <property name="singleStep"><number>2</number></property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item row="2" column="1" colspan="1">
+                <widget class="QLabel" name="kitDpiLabel">
+                 <property name="text">
+                  <string>Плотность, DPI</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                 <property name="buddy">
+                  <cstring>kitDpi</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1" colspan="1">
+                <widget class="QComboBox" name="kitDpi">
+                 <property name="editable">
+                  <bool>true</bool>
+                 </property>
+                 <property name="insertPolicy">
+                  <enum>QComboBox::NoInsert</enum>
+                 </property>
+                 <property name="sizeAdjustPolicy">
+                  <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="afterHardware">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint">
+                <size>
+                 <width>1</width>
+                 <height>1</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="profileConditions">
+        <attribute name="title">
+         <string>Службы и сеть</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="profileConditionsLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>12</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QScrollArea" name="profileConditionsScroll">
+           <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+           </property>
+           <property name="widgetResizable">
+            <bool>true</bool>
+           </property>
+           <widget class="QWidget" name="profileConditionsContent">
+            <layout class="QVBoxLayout" name="profileConditionsForm">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>12</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>12</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="servicesHeading">
+               <property name="text">
+                <string>Условия проверки</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="servicesGrid" columnstretch="1,1">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>9</number>
+               </property>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="diagnosticHeading">
+               <property name="text">
+                <string>Уровни журнала в начале сеанса</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="Diagnostics::LogLevelPicker" name="kitLogLevels"/>
+             </item>
+             <item>
+              <spacer name="afterConditions">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint">
+                <size>
+                 <width>1</width>
+                 <height>1</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="profilePackages">
+        <attribute name="title">
+         <string>Приложения</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="profilePackagesLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>12</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="profilePackagesNote">
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="packageLayout" stretch="1,0,0">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLineEdit" name="kitPackage">
+             <property name="placeholderText">
+              <string>Идентификатор пакета</string>
+             </property>
+             <property name="accessibleName">
+              <string>Идентификатор пакета</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="addPackage">
+             <property name="text">
+              <string>Добавить пакет</string>
+             </property>
+             <property name="autoDefault">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="removePackage">
+             <property name="text">
+              <string>Убрать</string>
+             </property>
+             <property name="autoDefault">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="kitPackages">
+           <property name="accessibleName">
+            <string>Состояния сторонних приложений</string>
+           </property>
+           <property name="selectionMode">
+            <enum>QAbstractItemView::SingleSelection</enum>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="alternatingRowColors">
+            <bool>true</bool>
+           </property>
+           <column>
+            <property name="text">
+             <string>Идентификатор пакета</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Состояние</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="profileStatus">
+       <property name="textFormat">
+        <enum>Qt::PlainText</enum>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="profileActions">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>8</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="checkProfile">
+         <property name="text">
+          <string>Проверить</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="beforeSave">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint">
+          <size>
+           <width>1</width>
+           <height>1</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="resetProfile">
+         <property name="text">
+          <string>Сбросить</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="saveProfile">
+         <property name="text">
+          <string>Сохранить</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="activateProfile">
+         <property name="text">
+          <string>Выбрать для запуска</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Diagnostics::LogLevelPicker</class>
+   <extends>QWidget</extends>
+   <header>diagnostics/inc/log_level_picker.hpp</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

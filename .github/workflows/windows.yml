@@ -30,21 +30,30 @@ jobs:
           arch: win64_mingw
           tools: 'tools_mingw1310,qt.tools.win64_mingw1310 tools_ninja'
       - name: Build and test without an Android SDK
-        shell: pwsh
+        shell: cmd
         run: |
-          $env:QTDIR = $env:QT_ROOT_DIR
-          $env:MINGW_ROOT = Join-Path $env:IQTA_TOOLS 'mingw1310_64'
-          $env:PATH = "$env:IQTA_TOOLS\Ninja;$env:PATH"
-          $env:ANDROID_HOME = $null
-          $env:ANDROID_SDK_ROOT = $null
+          @echo off
+          set "QTDIR=%QT_ROOT_DIR%"
+          set "MINGW_ROOT=%IQTA_TOOLS%\mingw1310_64"
+          set "PATH=%IQTA_TOOLS%\Ninja;%PATH%"
+          set "ANDROID_HOME="
+          set "ANDROID_SDK_ROOT="
           cmake --preset win64-env
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
+          cmake --build --preset win64-env --target update_translations
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
+          git diff --exit-code -- translations
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
           cmake --build --preset win64-env
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
           ctest --preset win64-env
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          .\scripts\package.ps1
-          $env:APKLAB_TEST_RELEASE_ZIP = (Resolve-Path .\dist\DroidPulse-Windows-x64.zip).Path
-          $env:APKLAB_TEST_RELEASE_VERSION = (Get-Content .\dist\DroidPulse\DroidPulse.version -Raw).Trim()
-          ctest --preset win64-env -R '^updatearchive$' --output-on-failure
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
+          call scripts\build\package.cmd
+          if not "%errorlevel%"=="0" exit /b %errorlevel%
+          set "APKLAB_TEST_RELEASE_ZIP=%CD%\dist\DroidPulse-Windows-x64.zip"
+          if not exist "%APKLAB_TEST_RELEASE_ZIP%" exit /b 1
+          set "APKLAB_TEST_RELEASE_VERSION="
+          set /p "APKLAB_TEST_RELEASE_VERSION="<"dist\DroidPulse\DroidPulse.version"
+          if not defined APKLAB_TEST_RELEASE_VERSION exit /b 1
+          ctest --preset win64-env -R "^updatearchive$" --output-on-failure
+          if not "%errorlevel%"=="0" exit /b %errorlevel%

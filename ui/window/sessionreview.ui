@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SessionReview</class>
+ <widget class="QDialog" name="SessionReview">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>790</height></rect></property>
+  <property name="windowTitle"><string>Просмотр сеанса</string></property>
+  <layout class="QVBoxLayout" name="reviewLayout" stretch="0,1,0">
+   <property name="spacing"><number>8</number></property>
+   <property name="leftMargin"><number>14</number></property>
+   <property name="topMargin"><number>12</number></property>
+   <property name="rightMargin"><number>14</number></property>
+   <property name="bottomMargin"><number>12</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="headerLayout" stretch="1,0">
+     <item>
+      <widget class="QLabel" name="subtitle">
+       <property name="text"><string>Строк в таблице   %1     •     Измерений   %2     •     Отметок   %3</string></property>
+       <property name="textFormat"><enum>Qt::PlainText</enum></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="save">
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+       <property name="text"><string>Экспорт</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <widget class="LogPanel" name="logs">
+      <attribute name="title"><string>Журнал</string></attribute>
+     </widget>
+     <widget class="QWidget" name="metricsPage">
+      <attribute name="title"><string>Ресурсы</string></attribute>
+      <layout class="QVBoxLayout" name="metricsLayout" stretch="0,0,1">
+       <property name="spacing"><number>8</number></property>
+       <property name="leftMargin"><number>4</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>4</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item>
+        <widget class="QLabel" name="caption">
+         <property name="text"><string>CPU и PSS   /   Последние 60 измерений</string></property>
+         <property name="textFormat"><enum>Qt::PlainText</enum></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="UiLab::Plot" name="chart">
+         <property name="maximumSize"><size><width>16777215</width><height>130</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="metrics">
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute>
+         <column><property name="text"><string>Время</string></property></column>
+         <column><property name="text"><string>CPU, %</string></property></column>
+         <column><property name="text"><string>PSS, МиБ</string></property></column>
+         <column><property name="text"><string>PID</string></property></column>
+         <column><property name="text"><string>Activity</string></property></column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="marksPage">
+      <attribute name="title"><string>Отметки</string></attribute>
+      <layout class="QHBoxLayout" name="marksLayout" stretch="0,1,0">
+       <property name="spacing"><number>8</number></property>
+       <property name="leftMargin"><number>4</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>4</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item><widget class="QListWidget" name="marks">
+        <property name="maximumSize"><size><width>255</width><height>16777215</height></size></property>
+       </widget></item>
+       <item><widget class="QPlainTextEdit" name="context">
+        <property name="readOnly"><bool>true</bool></property>
+       </widget></item>
+       <item>
+        <layout class="QVBoxLayout" name="previewLayout" stretch="1,0,0,1">
+         <item><spacer name="previewTop">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+         </spacer></item>
+         <item><widget class="QLabel" name="preview">
+          <property name="minimumSize"><size><width>245</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>245</width><height>420</height></size></property>
+          <property name="textFormat"><enum>Qt::PlainText</enum></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget></item>
+         <item>
+          <widget class="QPushButton" name="openShot">
+           <property name="enabled"><bool>false</bool></property>
+           <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+           <property name="text"><string>Открыть снимок</string></property>
+           <property name="autoDefault"><bool>false</bool></property>
+          </widget>
+         </item>
+         <item><spacer name="previewBottom">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+         </spacer></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="environmentPage">
+      <attribute name="title"><string>Среда</string></attribute>
+      <layout class="QVBoxLayout" name="environmentLayout" stretch="0,1,0">
+       <property name="spacing"><number>8</number></property>
+       <property name="leftMargin"><number>4</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>4</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+       <item>
+        <widget class="QLabel" name="environmentTitle">
+         <property name="text"><string>Среда при запуске</string></property>
+         <property name="textFormat"><enum>Qt::PlainText</enum></property>
+         <property name="buddy"><cstring>environmentDetails</cstring></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="environmentDetails">
+         <property name="readOnly"><bool>true</bool></property>
+         <property name="accessibleName"><string>Среда при запуске</string></property>
+        </widget>
+       </item>
+       <item alignment="Qt::AlignRight">
+        <widget class="QPushButton" name="restoreEnvironment">
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+         <property name="text"><string>Повторить условия</string></property>
+         <property name="autoDefault"><bool>false</bool></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="limitHint">
+     <property name="text"><string>В таблице последние %1 строк. Экспорт содержит весь журнал.</string></property>
+     <property name="textFormat"><enum>Qt::PlainText</enum></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>LogPanel</class>
+   <extends>QWidget</extends>
+   <header>diagnostics/inc/log_panel.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>UiLab::Plot</class>
+   <extends>QWidget</extends>
+   <header>window/inc/metrics_plot.hpp</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,51 @@
+DOXYFILE_ENCODING      = UTF-8
+INPUT_ENCODING         = UTF-8
+PROJECT_NAME           = "DroidPulse"
+PROJECT_NUMBER         = "@DROIDPULSE_VERSION@"
+PROJECT_BRIEF          = "Справочник разработчика"
+PROJECT_LOGO           = resources/icons/logo.svg
+PROJECT_ICON           = resources/app.ico
+OUTPUT_LANGUAGE        = Russian
+OUTPUT_DIRECTORY       = "@OUTPUT_DIR@"
+
+INPUT                  = docs/doxygen/mainpage.md docs/doxygen/modules.dox app tests
+USE_MDFILE_AS_MAINPAGE = docs/doxygen/mainpage.md
+RECURSIVE              = YES
+FILE_PATTERNS          = *.hpp *.cpp *.dox *.md
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = "@ROOT@/"
+STRIP_FROM_INC_PATH    = "@ROOT@/app/" "@ROOT@/tests/"
+INCLUDE_PATH           = app tests
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = "Q_OBJECT=" "Q_DISABLE_COPY_MOVE(x)=" "Q_DISABLE_COPY(x)="
+EXTRACT_PRIVATE        = YES
+EXTRACT_LOCAL_CLASSES  = NO
+HIDE_UNDOC_MEMBERS     = YES
+HIDE_UNDOC_CLASSES     = YES
+HIDE_UNDOC_RELATIONS   = NO
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_UNDOC_ENUM_VAL = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_AS_ERROR          = NO
+GENERATE_LATEX         = NO
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_HEADER            = "@OUTPUT_DIR@/header.html"
+HTML_EXTRA_STYLESHEET  = docs/doxygen/vendor/doxygen-awesome/doxygen-awesome.css \
+                         docs/doxygen/droidpulse.css
+HTML_EXTRA_FILES       = docs/doxygen/vendor/doxygen-awesome/doxygen-awesome-darkmode-toggle.js \
+                         docs/doxygen/vendor/doxygen-awesome/LICENSE
+HTML_COLORSTYLE        = LIGHT
+HTML_DYNAMIC_SECTIONS  = YES
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = NO
+SEARCHENGINE           = YES
+
+@LOCAL_DOXYGEN_SETTINGS@

@@ -1,0 +1,28 @@
+body {
+    background: #121822;
+    color: #e6edf5;
+    max-width: 1180px;
+    margin: 2em auto;
+    padding: 0 24px;
+    font: 16px/1.5 'Segoe UI', sans-serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    color: #76dfcc;
+    font-size: 20px;
+}
+
+pre {
+    background: #1b2431;
+    white-space: pre-wrap;
+    padding: 16px;
+    font-size: 13px;
+}
+
+img {
+    display: block;
+    max-height: 620px;
+    max-width: 100%;
+}
